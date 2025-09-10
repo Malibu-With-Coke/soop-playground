@@ -20,8 +20,8 @@ void RtmpHandshake::perform() {
     // 1) C0, C1 수신
     read(sock_, buffer(&C0, 1));
     print_hex("C0", &C0, 1);
-    if (C0 != 0x03) throw std::runtime_error("unsupported RTMP version");
-    read(sock_, buffer(C1));
+    // if (C0 != 0x03) throw std::runtime_error("unsupported RTMP version");
+    read(sock_, buffer(C1.data(), C1.size()));
     print_hex("C1", C1.data(), C1.size());
 
     // 2) S0, S1, S2 송신
